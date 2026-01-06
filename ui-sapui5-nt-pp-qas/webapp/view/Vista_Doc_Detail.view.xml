@@ -1,0 +1,69 @@
+<mvc:View controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Doc_Detail"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="app">
+    	<pages>
+            <Page class="page_background_img">
+            <customHeader>
+					<Bar>
+						<contentLeft>
+							<Button icon="sap-icon://nav-back" press="pressVolver"/>
+						</contentLeft>
+						<contentMiddle>
+							<Toolbar>
+								<Title level="H3" text="Documentos Detalle"/>
+								<!-- <core:Icon src="sap-icon://travel-expense-report" class="size2 etiqueta_color"></core:Icon> -->
+							</Toolbar>
+						</contentMiddle>
+					</Bar>
+				</customHeader>
+                <content>
+                        <Table id="idTablaFacDet" mode="MultiSelect"  items="{myParam>/listResFacDet}"  growing="true" growingThreshold="50" >
+						<columns>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Id"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Posicion"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Descripción"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Cantidad"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Uni Med"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Precio unit."/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="/INCTAX"/>
+							</Column>
+					        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="-INCTAX"/>
+							</Column>						                                                                                                                                                                                                                                                                          	                            	
+						</columns>
+						<items>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<Text text="{myParam>ID_DOC}"/>
+									<Text text="{myParam>POS_DOC}"/>
+									<Text text="{myParam>DESC_ITEM}"/>
+									<Text text="{myParam>CANTIDAD}"/>
+									<Text text="{myParam>UND_MED}"/>
+									<Text text="{myParam>PU_ITEM}"/>
+									<Text text="{myParam>ABC1}"/>
+									<Text text="{myParam>VV_ITEM_INCTAX}"/>
+
+								</cells>
+							</ColumnListItem>
+						</items>
+					    </Table>                  
+                </content>                
+            </Page>
+		</pages>
+    </App>
+</mvc:View>

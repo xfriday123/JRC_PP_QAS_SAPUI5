@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Portal de Proveedores - JRC - QAS</title>
+    <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
+    <style>
+        html,
+        body,
+        body>div,
+        #container,
+        #container-uiarea {
+            height: 100%;
+        }
+    </style>
+    <script id="sap-ui-bootstrap" src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon" data-sap-ui-resourceroots='{
+            "nsntpp.uisapui5ntppqas": "./"
+        }' data-sap-ui-oninit="module:sap/ui/core/ComponentSupport" data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true" data-sap-ui-frameOptions="trusted"></script>
+    <script type="text/javascript">
+        (function (w, d, x, id) {
+            s = d.createElement('script');
+            s.src='https://jrcsmartprovider.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js';
+            s.async = 1;
+            s.id = id;
+            d.getElementsByTagName('head')[0].appendChild(s);
+            w[x] = w[x] || function () { (w[x].ac = w[x].ac || []).push(arguments) };
+        })(window, document, 'amazon_connect', '0c541880-968d-487b-96ff-c5fd2f55a584');
+        amazon_connect('styles', { iconType: 'CHAT', openChat: { color: '#ffffff', backgroundColor: '#5657AA' }, closeChat: { color: '#ffffff', backgroundColor: '#5657AA' } });
+        amazon_connect('snippetId', 'QVFJREFIaEdEc0hWQU9TcWFkUjZBZVY0bDJ6cnBCUVdIZ0EyUC9OWkxRSmRQWGEzY0FFckZVTUFCMk1zVDdycHZ5SXhmWTdWQUFBQWJqQnNCZ2txaGtpRzl3MEJCd2FnWHpCZEFnRUFNRmdHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNdENXakZJbjdTcmNEbjB3UUFnRVFnQ3Q3ci94M2ZEcG5sTzRKanJ4NzNrMEpVanBaaEk4MTVrTEN5d1NTUk1GdEFmQllDQi90QU1mNGU0Umg6Ong0dHUyV2NlNE9CdVpCSlQ1dVhUUmdGc2JMM2d1U3NNd3hJRTdVaHhjZkUxRTZRSlVzQTBDeEk4Q3ZJbFdYTjRBeHZ6Q3UyQ2VHUGI3dktkVndKMWhnc2hPTGRIdjM4OVU4MmNCZkFjcnkrOVFaWlU5bEV1SC9RU2x5emJuWWRCNFFJNTN5bVgwN1hkamlDdDh3bE8rNkl3ZWJ5TE84az0=');
+        amazon_connect('supportedMessagingContentTypes', ['text/plain', 'text/markdown', 'application/vnd.amazonaws.connect.message.interactive', 'application/vnd.amazonaws.connect.message.interactive.response']);
+    </script>
+</head>
+
+<body class="sapUiBody sapUiSizeCompact" id="content">
+    <div data-sap-ui-component data-name="nsntpp.uisapui5ntppqas" data-id="container"
+        data-settings='{"id" : "nsntpp.uisapui5ntppqas"}' data-handle-validation="true"></div>
+</body>
+
+</html>

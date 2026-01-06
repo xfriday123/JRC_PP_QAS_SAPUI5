@@ -1,0 +1,147 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:m="sap.m" xmlns:layout="sap.ui.layout"
+	controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Menu_Principal" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App id="app">
+		<pages>
+			<Page title="Portal de Proveedores" titleAlignment="Center" class="page_background_img" showHeader="false">
+				<content>
+					<core:Fragment fragmentName="nsntpp.uisapui5ntppqas.view.fragments.header" type="XML" />
+					
+<!-- 					<HBox height="80px">gg-21/08/2024 https://www.befunky.com/es/crear/editor-de-fotos/
+					</HBox> -->
+					
+					<HBox alignItems="Center" alignContent="Center" justifyContent="Center" wrap="Wrap" class="main-container">
+						<FlexBox class="sapUiLargeMarginBegin" alignContent="Center" alignItems="Center" justifyContent="Center">
+							<VBox>
+								<VBox class="sapUiSmallMarginBottom" alignItems="Center" alignContent="Center" justifyContent="Center">
+									<Image src="../img/SmartProvider_logo.png" class="sapUiTinyMarginTop"/>
+								</VBox>
+								<!-- <VBox class="cssMargenLogoPrincipal" alignItems="Center" alignContent="Center" justifyContent="Center">
+									<Text class="cssTextoLogo" text="Optimiza de principio a fin tu proceso de aprovisionamiento" />
+								</VBox> -->
+								<HBox wrap="Wrap">
+									<GenericTile id="idItem1" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro de factura" visible="false"
+										subheader="Carga XML" press="btnItemFacNew">
+										<TileContent>
+											<ImageContent src="sap-icon://expense-report"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem2" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro por misceláneos" visible="false"
+										subheader="Carga XML" press="btnItemSinNew">
+										<TileContent>
+											<ImageContent src="sap-icon://batch-payments"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem3" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro de Consignaciones" visible="false"
+										subheader="Carga XML" press="btnItemConsignacion">
+										<TileContent>
+											<ImageContent src="sap-icon://sales-quote"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem4" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro Nota Cred. sin pedido" visible="false"
+										subheader="Carga XML" press="btnItemDevSinPedido">
+										<TileContent>
+											<ImageContent src="sap-icon://customer-order-entry"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem5" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro de Contratista" visible="false"
+										subheader="Carga XML" press="btnItemContratista">
+										<TileContent>
+											<ImageContent src="sap-icon://sales-order"/>
+										</TileContent>
+									</GenericTile>
+									<!--
+									</layout:HorizontalLayout>
+									<layout:HorizontalLayout id="TileContainerExpanded2" allowWrapping="true">
+									-->
+									<GenericTile id="idItem6" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Registro de nota de crédito" visible="false"
+										subheader="Carga XML" press="btnItemPedConDevo">
+										<TileContent>
+											<ImageContent src="sap-icon://order-status"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem10" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Estado de cuenta" visible="false"
+										press="btnItem10">
+										<TileContent>
+											<ImageContent src="sap-icon://customer-financial-fact-sheet"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem7" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Reporte de comprobantes" press="btnItem2" visible="false">
+										<TileContent>
+											<NumericContent id="idItem7Registro" scale="R" value="0" valueColor="Neutral" indicator="Down"
+												icon="sap-icon://customer-financial-fact-sheet"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem8" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Reporte de Consignaciones" visible="false"
+										press="btnItemReporConsignacion">
+										<TileContent>
+											<ImageContent src="sap-icon://customer-financial-fact-sheet"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem11" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Reporte de ingresos y HES" visible="false"
+										press="btnItemVale">
+										<TileContent>
+											<ImageContent src="sap-icon://clinical-tast-tracker"/>
+										</TileContent>
+									</GenericTile>
+<!-- 									<GenericTile id="idItem14" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Reporte de pedidos" visible="false"
+										press="btnItemPedido">
+										<TileContent>
+											<ImageContent src="sap-icon://clinical-tast-tracker"/>
+										</TileContent>
+									</GenericTile> -->
+									<GenericTile id="idItem12" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Procesos de adquisición" visible="false"
+										subheader="" press="btnItemLicitaciones">
+										<TileContent>
+											<ImageContent src="sap-icon://expense-report"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem9" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Administrador de usuarios" visible="false"
+										press="btnItemAdmiUsuarios">
+										<TileContent>
+											<ImageContent src="sap-icon://account"/>
+										</TileContent>
+									</GenericTile>
+									<GenericTile id="idItem15" class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Vista Monitor" visible="false"
+										press="btnItemMonitor">
+										<TileContent>
+											<ImageContent src="sap-icon://account"/>
+										</TileContent>
+									</GenericTile>									
+								</HBox>
+							</VBox>
+						</FlexBox>
+
+
+
+
+					</HBox>
+					
+					<!-- <HBox height="80px">
+					</HBox> -->
+					<!--<FlexBox alignItems="Center" justifyContent="End" class="footer-content"> 
+                            <Image src="../img/ayuda.png"  alt="Rivercon" width="25rem"  press="f_open_ayuda" class="sapUiMediumMarginEnd"/>
+					</FlexBox>-->
+					
+				</content>
+				<!-- <footer>
+					<Bar class="footer_new">
+                   		<contentRight>
+
+                            <Image src="../img/chatbot6.png"  alt="Rivercon" width="25rem"  press="f_open_ayuda" class="sapUiMediumMargin"/>
+
+                    	</contentRight>
+                    </Bar>
+				</footer> -->
+			</Page>
+		</pages>
+	</App>
+	<Dialog id="ayudaDialog" title="Buzón de Ayuda" class="sapUiContentPadding" resizable="true" stretch="false" draggable="true">
+		<content>
+			<html:iframe id="ayudaIframe" width="450rem" height="600px" src="" frameborder="0">
+			</html:iframe>
+		</content>
+		<endButton>
+			<Button text="Cerrar" press="onCloseDialog" />
+		</endButton>
+	</Dialog>
+</mvc:View>

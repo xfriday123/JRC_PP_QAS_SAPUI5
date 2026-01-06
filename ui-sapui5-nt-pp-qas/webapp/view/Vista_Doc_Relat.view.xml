@@ -1,0 +1,79 @@
+<mvc:View controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Doc_Relat"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="app">
+    	<pages>
+            <Page class="page_background_img">
+                <customHeader>
+					<Bar>
+						<contentLeft>
+							<Button icon="sap-icon://nav-back" press="pressVolver"/>
+						</contentLeft>
+						<contentMiddle>
+							<Toolbar>
+								<Title level="H3" text="Documentos Relativos"/>
+								<!-- <core:Icon src="sap-icon://travel-expense-report" class="size2 etiqueta_color"></core:Icon> -->
+							</Toolbar>
+						</contentMiddle>
+					</Bar>
+				</customHeader>
+                <content>
+                        <Table id="idTablaFiltro" mode="MultiSelect"  items="{myParam>/listResFacrelat}"  growing="true" growingThreshold="50" >
+						<columns>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Id"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Pedido"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Pos pedido"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="doc ingreso"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Pos. ingr"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Descripcion"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Cantidad"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Unidad"/>
+							</Column>
+					        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Imp"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Moneda"/>
+							</Column>
+                                                                                                                                                                                                                                                                                         	                            	
+						</columns>
+						<items>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<Text text="{myParam>ID_DOC}"/>
+									<Text text="{myParam>OC_ING}"/>
+									<Text text="{myParam>OC_ING_POS}"/>
+									<Text text="{myParam>DOC_ING}"/>
+									<Text text="{myParam>POS_ING}"/>
+									<Text text="{myParam>DESC_ITEM}"/>
+									<Text text="{myParam>CANT_ITEM}"/>
+									<Text text="{myParam>UN_ITEM}"/>
+									<Text text="{myParam>IMP_ITEM}"/>
+									<Text text="{myParam>MON_ITEM}"/>
+								
+
+								</cells>
+							</ColumnListItem>
+						</items>
+					    </Table>                  
+                </content>
+            </Page>
+		</pages>
+    </App>
+</mvc:View>

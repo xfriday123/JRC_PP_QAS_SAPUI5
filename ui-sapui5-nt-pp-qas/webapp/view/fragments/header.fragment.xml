@@ -1,0 +1,47 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout">
+                    <FlexBox id="idMenuBar" alignItems="Center" justifyContent="SpaceBetween" class="bg_fondo">
+                        <FlexBox class="sapUiTinyMarginBegin" wrap="Wrap" alignContent="Center" alignItems="Center" justifyContent="Start"> <!-- MM-AJUSTES-20250624 -->
+                            <core:Icon src="sap-icon://building" size="40px" color="#ffffff"></core:Icon>
+                            <VBox class="sapUiTinyMarginBegin">
+                                <Text id="idTextoSociedad" class="cssTextoCabecera" text="" />
+                                <Link id="productInputSociedad" class="cssTextoLink" text="Seleccione una sociedad" press="btnListaSociedades" visible="true" />
+                                <ComboBox id="idRUC" items="{ path: 'myParam>/listaEmpresasRUC'}" placeholder="- Seleccione RUC de la empresa" required="true"
+									width="250px" change="changeRucEvt" visible="false">
+									<core:Item key="{myParam>codigo}" text="{myParam>codigo} - {myParam>descripcion}"/>
+								</ComboBox>
+                            </VBox>
+							<layoutData>
+								<FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+							</layoutData>
+						</FlexBox>
+                        <!-- <FlexBox alignContent="Center" alignItems="Center"  justifyContent="Center" >
+                            <Image src="../img/smart_provider_logo.png" height="1.6rem" class="sapUiTinyMarginTop"/>
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid"/>
+                            </layoutData>
+                        </FlexBox> -->
+                        
+                        <FlexBox class="sapUiTinyMarginEnd" alignContent="Center" alignItems="Center" justifyContent="End"> <!-- MM-AJUSTES-20250624 -->
+                            <!-- <MenuButton icon="sap-icon://customer" id="menu_but_panel_title" text="Bienvenido {myParam>/usuarioLoginDescripcionRuc}" type="Default" class="sapUiTinyMarginEnd">
+                                <layoutData>
+                                    <OverflowToolbarLayoutData priority="NeverOverflow" />
+                                </layoutData>
+                                <Menu>
+                                    <MenuItem text="Cerrar sesión - {myParam>/usuarioLoginDescripcionRuc}" icon="sap-icon://log" press="onPress_logout" class="sapUiTinyMarginTop"/>  
+                                </Menu>
+                            </MenuButton> -->
+                            <VBox class="sapUiTinyMarginEnd">
+                                <Text id="idTextoProveedor" class="cssTextoCabecera" text="Administrador" />
+                                <Input id="productInputAnt" type="Text" placeholder="- Seleccione RUC del proveedor" width="250px" valueHelpRequest="handleValueHelp"
+										showValueHelp="true" valueHelpOnly="true" visible="false"></Input>
+                                <Link id="productInput" class="cssTextoLink" text="Seleccione un proveedor" press="btnListaProveedores" visible="false" />
+                                <Text id="productInputEstan" class="cssTextoCabecera" text="Administrador" />
+                            </VBox>
+                            <core:Icon class="sapUiTinyMarginEnd" src="sap-icon://customer" size="40px" color="#ffffff"></core:Icon>
+                            <Button class="sapUiTinyMarginEnd" type="Emphasized" text="" icon="sap-icon://log" press="onPress_logout" />
+                            <layoutData>
+                                <FlexItemData alignSelf="Center" growFactor="1" baseSize="0" backgroundDesign="Solid" />
+                            </layoutData>
+                        </FlexBox>
+                    </FlexBox>
+</core:FragmentDefinition>

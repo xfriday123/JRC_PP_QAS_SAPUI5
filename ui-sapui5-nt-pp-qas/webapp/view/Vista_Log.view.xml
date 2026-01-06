@@ -1,0 +1,53 @@
+<mvc:View controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Log"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="app">
+    	<pages>
+            <Page class="page_background_img">
+            <customHeader>
+					<Bar>
+						<contentLeft>
+							<Button icon="sap-icon://nav-back" press="pressVolver"/>
+						</contentLeft>
+						<contentMiddle>
+							<Toolbar>
+								<Title level="H3" text="Documentos Detalle"/>
+								<!-- <core:Icon src="sap-icon://travel-expense-report" class="size2 etiqueta_color"></core:Icon> -->
+							</Toolbar>
+						</contentMiddle>
+					</Bar>
+				</customHeader>
+                <content>
+                        <Table id="idTablaFiltro" mode="MultiSelect"  items="{myParam>/log_documento}"  growing="true" growingThreshold="50" >
+						<columns>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Id"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Número de mensaje"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Tipo"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Mensaje"/>
+							</Column>						                                                                                                                                                                                                                                                                          	                            	
+						</columns>
+						<items>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<Text text="{myParam>MSG_ID}"/>
+									<Text text="{myParam>MSG_NRO}"/>
+									<Text text="{myParam>MSG_TYP}"/>
+									<Text text="{myParam>MSG_DESC}"/>
+
+								</cells>
+							</ColumnListItem>
+						</items>
+					    </Table>                  
+                </content>                
+            </Page>
+		</pages>
+    </App>
+</mvc:View>

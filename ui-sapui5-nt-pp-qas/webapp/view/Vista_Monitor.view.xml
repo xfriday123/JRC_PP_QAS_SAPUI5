@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:fi="sap.f" xmlns:l="sap.ui.layout" xmlns:layout="sap.ui.layout" xmlns:mdc="sap.ui.mdc" controllerName="nsntpp.uisapui5ntppqas.controller.Vista_Monitor">
+   <App id="app">
+      <pages>
+         <Page showHeader="false">
+            <content>
+               <core:Fragment fragmentName="nsntpp.uisapui5ntppqas.view.fragments.header" type="XML" />
+               <FlexBox alignItems="Center" justifyContent="SpaceBetween" class="bg_fondo_seleccion">
+                  <HBox alignItems="Center">
+                     <Button class="sapUiTinyMargin" icon="sap-icon://navigation-left-arrow" press="pressVolver" type="Transparent" tooltip="Volver" />
+                     <Label text="RUC de la empresa: {myParam&gt;/usuarioRuc}" class="sapUiTinyMargin"  visible="false" />
+                  </HBox>
+                  <Label class="sapUiTinyMargin font_bolder cssFontLabel" design="Bold" text="Vista de Monitor" />
+                  <HBox alignItems="Center">
+				  	<ToolbarSpacer/>
+                     <Label text="RUC del proveedor: {myParam&gt;/usuarioLogin}" class="sapUiTinyMargin" visible="false" />
+                  </HBox>
+               </FlexBox>
+               <fi:DynamicPage>
+			   		<fi:title>
+						<fi:DynamicPageTitle>
+							<fi:heading>
+								<Label text="Filtros del Monitor" design="Bold"/>
+							</fi:heading>
+						</fi:DynamicPageTitle>
+						</fi:title>
+					<fi:header>
+                    <fi:DynamicPageHeader pinnable="true">
+                        <layout:Grid hSpacing="1" vSpacing="1" width="100%" class="">
+                           <!-- Fecha registro portal -->
+                           <VBox>
+                              <Label text="Fecha registro portal" design="Bold" required="true" />
+                              <DatePicker id="picker_Pedido33" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" />
+                           </VBox>
+                           <VBox>
+                              <Label text="" />
+                              <DatePicker id="picker_Pedido334" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" />
+                           </VBox>
+                           <!-- Fecha Emisión -->
+                           <VBox>
+                              <Label text="Fecha Emisión" design="Bold" required="true" />
+                              <DatePicker id="picker_Pedido44" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" />
+                           </VBox>
+                           <VBox>
+                              <Label text="" />
+                              <DatePicker id="picker_Pedido445" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" />
+                           </VBox>
+                           <!-- Estado -->
+                           <VBox>
+                              <Label text="Estado" design="Bold" required="true" />
+                              <ComboBox id="cmbIidEstado" width="100%" selectedKey="T">
+                                 <core:Item key="T" text="Todos" />
+                                 <core:Item key="P" text="Pre-Registrado" />
+                                 <core:Item key="R" text="Registrado" />
+                                 <core:Item key="C" text="Contabilizado" />
+                                 <core:Item key="G" text="Pagado" />
+                              </ComboBox>
+                           </VBox>
+                           <!-- Escenario -->
+                           <VBox>
+                              <Label text="Tipo Escenario" design="Bold" required="true" />
+                              <ComboBox id="cmbIidEscenario" width="100%" selectedKey="T">
+                                 <core:Item key="T" text="Todos" />
+                                 <core:Item key="M" text="Materiales" />
+                                 <core:Item key="S" text="Servicio" />
+                                 <core:Item key="O" text="Otros" />
+                              </ComboBox>
+                           </VBox>
+                           <!-- Alerta de rechazo -->
+                           <VBox>
+                              <Label text="Alerta de rechazo" design="Bold" required="true" />
+                              <ComboBox id="cmbIidAlertaRechazo" width="100%" selectedKey="T">
+                                 <core:Item key="T" text="Todos" />
+                                 <core:Item key="0" text="Hoy" />
+                                 <core:Item key="3" text="3 días" />
+                                 <core:Item key="5" text="5 días" />
+                              </ComboBox>
+                           </VBox>
+                        </layout:Grid>
+						<layout:Grid hSpacing="1" vSpacing="1" width="100%" class="">
+                           <!-- Fecha Vencimiento -->
+                           <VBox>
+                              <Label text="Fecha Vencimiento" design="Bold" />
+                              <DatePicker id="picker_Pedido55" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" />
+                           </VBox>
+                           <VBox>
+                              <Label text="" />
+                              <DatePicker id="picker_Pedido555" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" />
+                           </VBox>
+						   <VBox>
+                              <Label text="ID factura" design="Bold" />
+                              <Input id="idIdFactura"/>
+                           </VBox>
+						   <VBox>
+                              <Label text="RUC proveedor" design="Bold" />
+                              <Input id="idRucProveedor"/>
+                           </VBox>
+                        </layout:Grid>
+						<!-- Botón Buscar -->
+						<HBox alignContent="End" justifyContent="End">
+							<Button class="sapUiTinyMarginEnd" text="Buscar" id="btn_buscar" type="Emphasized" icon="sap-icon://search" press="onPressBuscar" />
+							<!-- <Button text="Adaptar Filtros" id="btn_adaptar_filtros" type="Emphasized" icon="sap-icon://add-filter" press="onPressAdaptarFiltros" /> -->
+                        </HBox>
+                     </fi:DynamicPageHeader>
+                  </fi:header>
+                  <fi:content>
+                     <ScrollContainer width="100%">
+                        <Table id="idTableMonitor" mode="MultiSelect" items="{myParam&gt;/listResFacMon}" growing="true" growingThreshold="50">
+                           <headerToolbar>
+                              <Toolbar>
+                                 <Title text="Lista de registros" level="H2" />
+                                 <ToolbarSpacer />
+                                 <Button text="" id="btn_sort" press="handleSortButtonPressed" icon="sap-icon://sort" class="sapUiSmallMarginEnd" tooltip="Sort" />
+                                 <Button text="Docs.relacionados" id="btn_buscar_documentosrel" press="onPressSolicitud2" icon="sap-icon://email" class="sapUiSmallMarginEnd" />
+                                 <Button text="Pre-registrar" id="btn_exportar_documentos" press="f_vis_ace" icon="sap-icon://arrow-left" class="sapUiSmallMarginEnd" />
+                                 <Button text="Log" id="btn_log" press="f_buscar_documentoslog" icon="sap-icon://accelerated" class="sapUiSmallMarginEnd" />
+                                 <Button text="Visualizar Doc. Prv." id="btn_Vis_doc" press="f_vis_doc" icon="sap-icon://document-text" class="sapUiSmallMarginEnd" />
+                                 <Button text="Factura Observada" id="btn_f_observada" press="f_vis_rec" icon="sap-icon://vds-file" class="sapUiSmallMarginEnd" />
+                              </Toolbar>
+                           </headerToolbar>
+                           <columns>
+                              <Column width="12em" hAlign="Center" >
+                                 <Text text="Estado" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Escenario" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Sociedad" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Ruc Prov." />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Nombre" />
+                              </Column>
+                              <Column width="12em" hAlign="Center" visible="false">
+                                 <Text text="Cond. Pago" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Tp.Doc." />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Correl. Fact." />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Referencia" />
+                              </Column>
+                              <Column width="12em">
+                                 <Text text="Cod.Det." />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Fe. Emis." />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Fe.Reg.SP" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Fe. Venc." />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Fe. Base" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Fe. Contab." />
+                              </Column>
+                              <Column width="12em">
+                                 <Text text="Ind. IVA" />
+                              </Column>
+                              <!-- <Column width="12em" hAlign="Center" visible="false">
+                                 <Text text="Doc. Log." />
+                              </Column>
+                              <Column width="12em" hAlign="Center" visible="false">
+                                 <Text text="Ejercicio" />
+                              </Column>
+                              <Column width="12em" hAlign="Center" visible="false">
+                                 <Text text="Doc. FI" />
+                              </Column> -->
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Imp.Neto" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Imp.IGV" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Imp.Bruto" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Moneda" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="D. trans" />
+                              </Column>
+                              <Column width="12em" hAlign="Center">
+                                 <Text text="Glosa" />
+                              </Column>
+                           </columns>
+                           <items>
+                              <ColumnListItem>
+                                 <cells>
+                                    <Text text="{myParam&gt;ESTADO2}" />
+                                    <Text text="{myParam&gt;TIPO_CARGA}" />
+                                    <Text text="{myParam&gt;SOCIEDAD}" />
+                                    <Text text="{myParam&gt;US_RUC}" />
+                                    <Text text="{myParam&gt;NOM_COMERCIAL}" />
+                                    <Text text="{myParam&gt;ERP_COND_PAGO}" />
+                                    <Text text="{myParam&gt;TIPO_DOC}" />
+                                    <Text text="No Aplica" />
+                                    <Text text="{myParam&gt;REFERENCIA}" />
+                                    <Select id="cmbcoddet" width="265px" items="{ path: 'myParam>/tblDetraccion'}" selectedKey="{myParam&gt;ID_RET_ER}">
+                                       <!-- <core:Item key="-" text="" />
+                                       <core:Item key="01" text="Azúcar y melaza de caña 10%odos" />
+                                       <core:Item key="03" text="Alcohol etílico 10%" />
+                                       <core:Item key="04" text="Recursos hidrobiológicos 4%" />
+                                       <core:Item key="05" text="Maíz amarillo duro 4%" />
+                                       <core:Item key="07" text="Caña de azúcar 10%" />
+                                       <core:Item key="08" text="Madera 4%" />
+                                       <core:Item key="09" text="Arena y piedra 10%" />
+                                       <core:Item key="10" text="Resid, subprod,desec,redort,desperd 15%" />
+                                       <core:Item key="12" text="Intermediación laboral y terecerización" />
+                                       <core:Item key="19" text="Arrendamiento de bienes muebles" />
+                                       <core:Item key="20" text="Mantenimiento y reparación de bienes mue" /> -->
+                                       <core:Item key="{myParam>NUMTP}" text="{myParam>NTBEZ}"/>
+                                    </Select>
+                                    <Text text="{ path: 'myParam&gt;FC_FEC_EMISION', formatter: '.formatoValorFecha2' }" />
+                                    <Text text="{ path: 'myParam&gt;FC_FEC_REGISTRO', formatter: '.formatoValorFecha2' }" />
+                                    <Text text="{ path: 'myParam&gt;FEC_VENCIMIENTO', formatter: '.formatoValorFecha2' }" />
+                                    <!-- <DatePicker valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" value="{ path: 'myParam&gt;FEC_JOB', formatter: '.formatoValorFecha' }" /> -->
+                                    <DatePicker id="dpFecJob" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" value="{ parts: [ { path: 'myParam>FEC_JOB' },{ path: 'myParam>FC_FEC_REGISTRO' },{ path: 'myParam>ESTADO' }] ,formatter: '.formatoValorFecha3'}" />
+                                    <!-- <DatePicker valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" value="{ path: 'myParam&gt;ERP_FEC_CONT', formatter: '.formatoValorFecha' }" /> -->
+                                    <DatePicker id="dpFecCon" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" value="{ parts: [ { path: 'myParam>ERP_FEC_CONT' },{ path: 'myParam>FC_FEC_REGISTRO' },{ path: 'myParam>ESTADO' }] ,formatter: '.formatoValorFecha3'}" />
+                                    <Select id="cmbcodiva" width="265px" selectedKey="{myParam&gt;CAT_TAX1}">
+                                       <core:Item key="-" text="" />
+                                       <core:Item key="C0" text="No imponibles - Exentas (0%)" />
+                                       <core:Item key="C1" text="IVA (18%) para ventas sujetas a impuesto" />
+                                       <core:Item key="C2" text="IVA (18%) p.ventas suj.y no suj.a impto." />
+                                       <core:Item key="C3" text="IVA (18%) p.ventas no sujetas a impuesto" />
+                                       <core:Item key="C5" text="IVA (18%) para importaciones" />
+                                       <core:Item key="C7" text="IGV (10%)" />
+                                    </Select>
+                                    <!-- <Text text="" />
+                                    <Text text="" />
+                                    <Text text="" /> -->
+                                    <Text text="{myParam&gt;TOTAL_SIN_IGV}" />
+                                    <Text text="{myParam&gt;TOTAL_IGV}" />
+                                    <Text text="{myParam&gt;TOTAL_CON_IGV}" />
+                                    <Text text="{myParam&gt;MONEDA}" />
+                                    <Text text="{myParam&gt;DIASTRANS}" />
+                                    <Text text="" />
+                                 </cells>
+                              </ColumnListItem>
+                           </items>
+                        </Table>
+                     </ScrollContainer>
+                  </fi:content>
+               </fi:DynamicPage>
+            </content>
+         </Page>
+      </pages>
+   </App>
+</mvc:View>

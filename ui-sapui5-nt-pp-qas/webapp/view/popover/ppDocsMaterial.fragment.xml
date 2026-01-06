@@ -1,0 +1,54 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+>
+	<Popover>
+		<Table items="{myParam>/oDataDocumentosSubir}" width="700px">
+			<columns>
+				<Column width="10px" hAlign="Center">
+					<Text text="TIPO" class="myCustomText_table" />
+				</Column>
+			</columns>
+			<columns>
+				<Column width="50px">
+					<Text text="DESCRIPCIÓN" class="myCustomText_table" />
+				</Column>
+			</columns>
+			<columns>
+				<Column width="30px" hAlign="Center">
+					<Text text="EXTENSIÓN" class="myCustomText_table" />
+				</Column>
+			</columns>
+			<columns>
+				<Column width="35px" hAlign="Center">
+					<Text text="OBLIGATORIO" class="myCustomText_table" />
+				</Column>
+			</columns>
+			<columns>
+				<Column width="80px" hAlign="Center">
+					<Text text="ESTRUCTURA" class="myCustomText_table" />
+				</Column>
+			</columns>
+			<items>
+				<ColumnListItem vAlign="Middle" type="Navigation">
+					<cells>
+						<Text text="{myParam>TIPO}" textAlign="Center" class="myCustomText_table" />
+					</cells>
+					<cells>
+						<Text text="{myParam>DESCRIPCION}" class="myCustomText_table" />
+					</cells>
+					<cells>
+						<Text text="{myParam>EXTENSION}" textAlign="Center" class="myCustomText_table" />
+					</cells>
+					<cells>
+						<Text text="{myParam>OBLIGATORIO}" textAlign="Center" class="myCustomText_table" />
+					</cells>
+					<cells>
+						<Text text="{myParam>ESTRUCTURA}" textAlign="Center" class="myCustomText_table" />
+					</cells>
+				</ColumnListItem>
+			</items>
+		</Table>
+	</Popover>
+</core:FragmentDefinition>
